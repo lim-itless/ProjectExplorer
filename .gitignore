@@ -1,4 +1,4 @@
-### [ 필수 제외 대상 ] ###
+﻿### [ 필수 제외 대상 ] ###
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -7,6 +7,9 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /[Mm]emory[Cc]aptures/
+
+### [ 사용자 지정 제외 폴더 ] ###
+/[Tt]hird[Pp]arty/
 
 # AssetStore 패키지는 프로젝트에 포함되지만, UPM 캐시는 제외됩니다.
 /[Pp]ackages/*
@@ -41,3 +44,6 @@ $RECYCLE.BIN/
 !.vscode/launch.json
 !.vscode/extensions.json
 .history/
+Assets/ThirdParty
+Assets/Creative_Characters_FREE
+Assets/Creative_Characters_FREE.meta
