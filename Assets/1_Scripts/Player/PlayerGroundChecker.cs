@@ -16,7 +16,5 @@ public class PlayerGroundChecker : MonoBehaviour
     private void CheckGround()
     {
         IsGrounded = Physics.CheckSphere(_groundCheckPoint.position, _groundCheckRadius, _groundLayer);
-
-        Debug.Log(IsGrounded);
     }
 }

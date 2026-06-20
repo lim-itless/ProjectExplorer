@@ -38,10 +38,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
         Quaternion targetRotation = Quaternion.LookRotation(_moveDirection);
-        transform.rotation = Quaternion.Slerp(
-            transform.rotation,
-            targetRotation,
-            _turnSpeed * Time.fixedDeltaTime
-        );
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _turnSpeed * Time.fixedDeltaTime);
     }
 }
