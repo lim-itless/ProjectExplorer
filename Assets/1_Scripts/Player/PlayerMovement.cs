@@ -2,6 +2,7 @@
 
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] private PlayerStamina _stamina;
     [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private float _walkSpeed = 3.5f;
     [SerializeField] private float _runSpeed = 6f;
@@ -20,7 +21,8 @@ public class PlayerMovement : MonoBehaviour
         Vector2 moveInput = InputManager.Instance.MoveInput;
         bool isRunPressed = InputManager.Instance.IsRunPressed;
 
-        float moveSpeed = isRunPressed ? _runSpeed : _walkSpeed;
+        bool canRun = isRunPressed && _stamina.CanRun;
+        float moveSpeed = canRun ? _runSpeed : _walkSpeed;
 
         _moveDirection = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
 
