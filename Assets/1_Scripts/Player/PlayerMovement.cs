@@ -2,8 +2,9 @@
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private PlayerStamina _stamina;
-    [SerializeField] private Rigidbody _rigidbody;
+    [SerializeField] private Transform CameraTransform;
+    [SerializeField] private PlayerStamina PlayerStamina;
+    [SerializeField] private Rigidbody Rigidbody_Player;
     [SerializeField] private float _walkSpeed = 3.5f;
     [SerializeField] private float _runSpeed = 6f;
     [SerializeField] private float _turnSpeed = 12f;
@@ -21,15 +22,24 @@ public class PlayerMovement : MonoBehaviour
         Vector2 moveInput = InputManager.Instance.MoveInput;
         bool isRunPressed = InputManager.Instance.IsRunPressed;
 
-        bool canRun = isRunPressed && _stamina.CanRun;
+        bool canRun = isRunPressed && PlayerStamina.CanRun;
         float moveSpeed = canRun ? _runSpeed : _walkSpeed;
 
-        _moveDirection = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
+        Vector3 forward = CameraTransform.forward;
+        Vector3 right = CameraTransform.right;
+
+        forward.y = 0f;
+        right.y = 0f;
+
+        forward.Normalize();
+        right.Normalize();
+
+        _moveDirection = (forward * moveInput.y + right * moveInput.x).normalized;
 
         Vector3 velocity = _moveDirection * moveSpeed;
-        velocity.y = _rigidbody.linearVelocity.y;
+        velocity.y = Rigidbody_Player.linearVelocity.y;
 
-        _rigidbody.linearVelocity = velocity;
+        Rigidbody_Player.linearVelocity = velocity;
     }
 
     private void Rotate()

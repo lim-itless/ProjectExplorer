@@ -3,7 +3,7 @@
 public class PlayerCameraController : MonoBehaviour
 {
     [SerializeField] private Transform CameraRoot;
-    [SerializeField] private Camera _mainCamera;
+    [SerializeField] private Camera MainCamera;
 
     [SerializeField] private float _mouseSensitivity = 0.1f;
     [SerializeField] private float _minPitch = -30f;
@@ -46,10 +46,10 @@ public class PlayerCameraController : MonoBehaviour
         _currentDistance -= zoomInput * _zoomSpeed * Time.deltaTime;
         _currentDistance = Mathf.Clamp(_currentDistance, _minDistance, _maxDistance);
 
-        Vector3 cameraPosition = _mainCamera.transform.localPosition;
+        Vector3 cameraPosition = MainCamera.transform.localPosition;
         cameraPosition.z = -_currentDistance;
 
-        _mainCamera.transform.localPosition = cameraPosition;
+        MainCamera.transform.localPosition = cameraPosition;
     }
 
 }

@@ -2,9 +2,9 @@
 
 public class PlayerFootstepSound : MonoBehaviour
 {
-    [SerializeField] private AudioSource _audioSource;
-    [SerializeField] private PlayerGroundChecker _groundChecker;
-    [SerializeField] private AudioClip _footstepClip;
+    [SerializeField] private AudioSource AudioSource_Player;
+    [SerializeField] private PlayerGroundChecker GroundChecker;
+    [SerializeField] private AudioClip FootstepClip;
 
     [SerializeField] private float _walkInterval = 0.5f;
     [SerializeField] private float _runInterval = 0.3f;
@@ -23,14 +23,14 @@ public class PlayerFootstepSound : MonoBehaviour
         if (moveInput.sqrMagnitude <= 0.01f)
         {
             _timer = 0f;
-            _audioSource.Stop();
+            AudioSource_Player.Stop();
             return;
         }
 
-        if (_groundChecker.IsGrounded == false)
+        if (GroundChecker.IsGrounded == false)
         {
             _timer = 0f;
-            _audioSource.Stop();
+            AudioSource_Player.Stop();
             return;
         }
 
@@ -44,6 +44,6 @@ public class PlayerFootstepSound : MonoBehaviour
         }
 
         _timer = 0f;
-        _audioSource.PlayOneShot(_footstepClip);
+        AudioSource_Player.PlayOneShot(FootstepClip);
     }
 }

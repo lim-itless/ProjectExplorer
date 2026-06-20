@@ -2,8 +2,8 @@
 
 public class PlayerJump : MonoBehaviour
 {
-    [SerializeField] private Rigidbody _rigidbody;
-    [SerializeField] private PlayerGroundChecker _groundChecker;
+    [SerializeField] private Rigidbody Rigidbody_Player;
+    [SerializeField] private PlayerGroundChecker GroundChecker;
     [SerializeField] private float _jumpForce = 5f;
     [SerializeField] private int _maxJumpCount = 2;
 
@@ -17,7 +17,7 @@ public class PlayerJump : MonoBehaviour
 
     private void ResetJumpCount()
     {
-        if (_groundChecker.IsGrounded)
+        if (GroundChecker.IsGrounded)
         {
             _currentJumpCount = 0;
         }
@@ -37,10 +37,10 @@ public class PlayerJump : MonoBehaviour
 
         _currentJumpCount++;
 
-        Vector3 velocity = _rigidbody.linearVelocity;
+        Vector3 velocity = Rigidbody_Player.linearVelocity;
         velocity.y = 0f;
-        _rigidbody.linearVelocity = velocity;
+        Rigidbody_Player.linearVelocity = velocity;
 
-        _rigidbody.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
+        Rigidbody_Player.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
     }
 }

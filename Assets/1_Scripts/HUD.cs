@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class UIHud : MonoBehaviour
 {
     [SerializeField] private Slider Slider_Stamina;
-    [SerializeField] private PlayerStamina _playerStamina;
+    [SerializeField] private PlayerStamina PlayerStamina;
 
     private void Update()
     {
@@ -13,11 +13,11 @@ public class UIHud : MonoBehaviour
 
     private void RefreshStamina()
     {
-        if (_playerStamina == null)
+        if (PlayerStamina == null)
         {
             return;
         }
 
-        Slider_Stamina.value = _playerStamina.CurrentStamina / _playerStamina.MaxStamina;
+        Slider_Stamina.value = PlayerStamina.CurrentStamina / PlayerStamina.MaxStamina;
     }
 }

@@ -304,7 +304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIHud
   Slider_Stamina: {fileID: 768622041}
-  _playerStamina: {fileID: 1273977157}
+  PlayerStamina: {fileID: 1273977157}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -767,13 +767,12 @@ RectTransform:
   m_Children:
   - {fileID: 873690009}
   - {fileID: 858701235}
-  - {fileID: 2114775776}
   m_Father: {fileID: 327141295}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 100, y: 80}
-  m_SizeDelta: {x: 300, y: 30}
+  m_SizeDelta: {x: 300, y: 80}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &768622041
 MonoBehaviour:
@@ -815,9 +814,9 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 0
-  m_TargetGraphic: {fileID: 2146376383}
+  m_TargetGraphic: {fileID: 0}
   m_FillRect: {fileID: 1983327551}
-  m_HandleRect: {fileID: 2146376382}
+  m_HandleRect: {fileID: 0}
   m_Direction: 0
   m_MinValue: 0
   m_MaxValue: 1
@@ -1150,11 +1149,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 409045dc8d8bbe543986ed27b83f8d4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  _stamina: {fileID: 1273977157}
-  _rigidbody: {fileID: 1273977144}
+  CameraTransform: {fileID: 1063247593}
+  PlayerStamina: {fileID: 1273977157}
+  Rigidbody_Player: {fileID: 1273977144}
   _walkSpeed: 3.5
   _runSpeed: 6
-  _turnSpeed: 12
+  _turnSpeed: 6
 --- !u!114 &1273977150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1168,13 +1168,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraController
   CameraRoot: {fileID: 1063247593}
-  _mainCamera: {fileID: 330585545}
+  MainCamera: {fileID: 330585545}
   _mouseSensitivity: 0.1
   _minPitch: -30
   _maxPitch: 60
   _minDistance: 2
   _maxDistance: 8
-  _zoomSpeed: 5
+  _zoomSpeed: 10
 --- !u!114 &1273977151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1187,7 +1187,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45ce5e11a30773458f82b618de18266, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGroundChecker
-  _groundCheckPoint: {fileID: 1274620814}
+  GroundCheckPoint: {fileID: 1274620814}
   _groundCheckRadius: 0.25
   _groundLayer:
     serializedVersion: 2
@@ -1204,8 +1204,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc7fae36dcb82254db84efddbdcf15ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
-  _rigidbody: {fileID: 1273977144}
-  _groundChecker: {fileID: 1273977151}
+  Rigidbody_Player: {fileID: 1273977144}
+  GroundChecker: {fileID: 1273977151}
   _jumpForce: 5
   _maxJumpCount: 2
 --- !u!114 &1273977154
@@ -1220,8 +1220,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3e73989a55e4a844a517ddcef49fff7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationController
-  _animator: {fileID: 1216621754}
-  _groundChecker: {fileID: 1273977151}
+  Animator_Player: {fileID: 1216621754}
+  GroundChecker: {fileID: 1273977151}
+  PlayerStamina: {fileID: 1273977157}
 --- !u!82 &1273977155
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1331,9 +1332,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 625ef53b984a0a148809c50fb7a937db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFootstepSound
-  _audioSource: {fileID: 1273977155}
-  _groundChecker: {fileID: 1273977151}
-  _footstepClip: {fileID: 8300000, guid: 75b98516a66e30b4fb6bca70c9fc408d, type: 3}
+  AudioSource_Player: {fileID: 1273977155}
+  GroundChecker: {fileID: 1273977151}
+  FootstepClip: {fileID: 8300000, guid: 75b98516a66e30b4fb6bca70c9fc408d, type: 3}
   _walkInterval: 0.5
   _runInterval: 0.3
 --- !u!114 &1273977157
@@ -1490,7 +1491,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -1, z: 0}
-  m_LocalScale: {x: 10, y: 1, z: 10}
+  m_LocalScale: {x: 50, y: 1, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1545,14 +1546,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.41213953, g: 0.8239501, b: 0.9622642, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1569,117 +1570,6 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1983327550}
-  m_CullTransparentMesh: 1
---- !u!1 &2114775775
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2114775776}
-  m_Layer: 5
-  m_Name: Handle Slide Area
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &2114775776
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114775775}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2146376382}
-  m_Father: {fileID: 768622040}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &2146376381
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2146376382}
-  - component: {fileID: 2146376384}
-  - component: {fileID: 2146376383}
-  m_Layer: 5
-  m_Name: Handle
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &2146376382
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2146376381}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2114775776}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 20, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2146376383
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2146376381}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &2146376384
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2146376381}
   m_CullTransparentMesh: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

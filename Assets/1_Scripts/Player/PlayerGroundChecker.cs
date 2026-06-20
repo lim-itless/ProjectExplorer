@@ -2,7 +2,7 @@
 
 public class PlayerGroundChecker : MonoBehaviour
 {
-    [SerializeField] private Transform _groundCheckPoint;
+    [SerializeField] private Transform GroundCheckPoint;
     [SerializeField] private float _groundCheckRadius = 0.25f;
     [SerializeField] private LayerMask _groundLayer;
 
@@ -15,6 +15,6 @@ public class PlayerGroundChecker : MonoBehaviour
 
     private void CheckGround()
     {
-        IsGrounded = Physics.CheckSphere(_groundCheckPoint.position, _groundCheckRadius, _groundLayer);
+        IsGrounded = Physics.CheckSphere(GroundCheckPoint.position, _groundCheckRadius, _groundLayer);
     }
 }
