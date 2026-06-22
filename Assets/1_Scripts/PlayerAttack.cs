@@ -3,9 +3,12 @@
 public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private Transform AttackPoint;
+    [SerializeField] private LayerMask _enemyLayer;
     [SerializeField] private float _attackRadius = 1f;
     [SerializeField] private int _damage = 10;
-    [SerializeField] private LayerMask _enemyLayer;
+    [SerializeField] private float _attackCoolTime = 0.5f;
+
+    private float _lastAttackTime;
 
     private void Update()
     {
@@ -18,6 +21,13 @@ public class PlayerAttack : MonoBehaviour
         {
             return;
         }
+
+        if (Time.time < _lastAttackTime + _attackCoolTime)
+        {
+            return;
+        }
+
+        _lastAttackTime = Time.time;
 
         Collider[] colliders = Physics.OverlapSphere(AttackPoint.position, _attackRadius, _enemyLayer);
 

@@ -1639,11 +1639,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   AttackPoint: {fileID: 1965509545}
-  _attackRadius: 1
-  _damage: 10
   _enemyLayer:
     serializedVersion: 2
     m_Bits: 128
+  _attackRadius: 1
+  _damage: 10
+  _attackCoolTime: 1
 --- !u!1 &1274620813
 GameObject:
   m_ObjectHideFlags: 0
