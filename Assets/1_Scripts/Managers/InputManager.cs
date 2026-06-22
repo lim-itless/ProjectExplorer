@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class InputManager : MonoBehaviour
 {
     public static InputManager Instance { get; private set; }
+    public bool IsAttackPressed { get; private set; }
 
     private PlayerInputActions _inputActions;
 
@@ -53,5 +54,6 @@ public class InputManager : MonoBehaviour
         IsRunPressed = _inputActions.Player.Run.IsPressed();
         IsJumpPressed = _inputActions.Player.Jump.WasPressedThisFrame();
         ZoomInput = _inputActions.Player.Zoom.ReadValue<float>();
+        IsAttackPressed = _inputActions.Player.Attack.WasPressedThisFrame();
     }
 }
