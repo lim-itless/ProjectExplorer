@@ -1,0 +1,39 @@
+﻿using UnityEngine;
+
+public class DamageZone : MonoBehaviour
+{
+    [SerializeField] private int _damage = 10;
+    [SerializeField] private float _damageInterval = 1f;
+
+    private float _timer;
+
+    private void OnTriggerStay(Collider other)
+    {
+        PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+
+        if (playerHealth == null)
+        {
+            return;
+        }
+
+        _timer += Time.deltaTime;
+
+        if (_timer < _damageInterval)
+        {
+            return;
+        }
+
+        _timer = 0f;
+        playerHealth.TakeDamage(_damage);
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.GetComponent<PlayerHealth>() == null)
+        {
+            return;
+        }
+
+        _timer = 0f;
+    }
+}
