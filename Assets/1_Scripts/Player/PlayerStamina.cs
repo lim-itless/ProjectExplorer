@@ -1,10 +1,13 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 public class PlayerStamina : MonoBehaviour
 {
     [SerializeField] private float _maxStamina = 100f;
     [SerializeField] private float _decreaseSpeed = 25f;
     [SerializeField] private float _recoverSpeed = 15f;
+
+    public event Action<float, float> OnStaminaChanged;
 
     public float CurrentStamina { get; private set; }
     public float MaxStamina => _maxStamina;
@@ -13,6 +16,7 @@ public class PlayerStamina : MonoBehaviour
     private void Awake()
     {
         CurrentStamina = _maxStamina;
+        OnStaminaChanged?.Invoke(CurrentStamina, _maxStamina);
     }
 
     private void Update()
@@ -25,15 +29,29 @@ public class PlayerStamina : MonoBehaviour
         bool isMove = InputManager.Instance.MoveInput.sqrMagnitude > 0.01f;
         bool isRunPressed = InputManager.Instance.IsRunPressed;
 
+        float nextStamina = CurrentStamina;
         if (isMove && isRunPressed && CanRun)
         {
-            CurrentStamina -= _decreaseSpeed * Time.deltaTime;
+            nextStamina -= _decreaseSpeed * Time.deltaTime;
         }
         else
         {
-            CurrentStamina += _recoverSpeed * Time.deltaTime;
+            nextStamina += _recoverSpeed * Time.deltaTime;
         }
 
-        CurrentStamina = Mathf.Clamp(CurrentStamina, 0f, _maxStamina);
+        SetStamina(nextStamina);
+    }
+
+    private void SetStamina(float stamina)
+    {
+        float clampedStamina = Mathf.Clamp(stamina, 0f, _maxStamina);
+
+        if (Mathf.Approximately(CurrentStamina, clampedStamina))
+        {
+            return;
+        }
+
+        CurrentStamina = clampedStamina;
+        OnStaminaChanged?.Invoke(CurrentStamina, _maxStamina);
     }
 }

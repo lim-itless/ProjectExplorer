@@ -8,8 +8,17 @@ public class PlayerJump : MonoBehaviour
     [SerializeField] private int _maxJumpCount = 2;
 
     private int _currentJumpCount;
+    private bool _isJumpRequested;
 
     private void Update()
+    {
+        if (InputManager.Instance.IsJumpPressed)
+        {
+            _isJumpRequested = true;
+        }
+    }
+
+    private void FixedUpdate()
     {
         ResetJumpCount();
         Jump();
@@ -25,10 +34,12 @@ public class PlayerJump : MonoBehaviour
 
     private void Jump()
     {
-        if (InputManager.Instance.IsJumpPressed == false)
+        if (_isJumpRequested == false)
         {
             return;
         }
+
+        _isJumpRequested = false;
 
         if (_currentJumpCount >= _maxJumpCount)
         {
