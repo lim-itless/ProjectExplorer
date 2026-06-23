@@ -10,14 +10,15 @@ public class PlayerAnimationController : MonoBehaviour
     private static readonly int VertHash = Animator.StringToHash("Vert");
     private static readonly int StateHash = Animator.StringToHash("State");
     private static readonly int IsJumpHash = Animator.StringToHash("IsJump");
+    private static readonly int AttackTriggerHash = Animator.StringToHash("AttackTrigger");
 
     private void Update()
     {
-        UpdateMoveAnimation();
-        UpdateJumpAnimation();
+        RefreshMoveAnimation();
+        RefreshJumpAnimation();
     }
 
-    private void UpdateMoveAnimation()
+    private void RefreshMoveAnimation()
     {
         Vector2 moveInput = InputManager.Instance.MoveInput;
         bool isRunPressed = InputManager.Instance.IsRunPressed;
@@ -29,8 +30,13 @@ public class PlayerAnimationController : MonoBehaviour
         Animator_Player.SetFloat(StateHash, state, 0.1f, Time.deltaTime);
     }
 
-    private void UpdateJumpAnimation()
+    private void RefreshJumpAnimation()
     {
         Animator_Player.SetBool(IsJumpHash, GroundChecker.IsGrounded == false);
+    }
+
+    public void PlayAttackAnimation()
+    {
+        Animator_Player.SetTrigger(AttackTriggerHash);
     }
 }

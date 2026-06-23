@@ -1551,6 +1551,7 @@ GameObject:
   - component: {fileID: 1273977157}
   - component: {fileID: 1273977158}
   - component: {fileID: 1273977159}
+  - component: {fileID: 1273977160}
   - component: {fileID: 1273977145}
   - component: {fileID: 1273977144}
   - component: {fileID: 1273977155}
@@ -1870,6 +1871,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2e9379a4bb28a3489fabef1cb1a65c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  PlayerAnimationController: {fileID: 1273977154}
   AttackPoint: {fileID: 1965509545}
   _enemyLayer:
     serializedVersion: 2
@@ -1877,6 +1879,23 @@ MonoBehaviour:
   _attackRadius: 1
   _damage: 10
   _attackCoolTime: 1
+--- !u!114 &1273977160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273977143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f950798b9f7464ab210daadb7f10f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathHandler
+  PlayerHealth: {fileID: 1273977158}
+  PlayerMovement: {fileID: 1273977149}
+  PlayerJump: {fileID: 1273977152}
+  PlayerAttack: {fileID: 1273977159}
+  PlayerFootstepSound: {fileID: 1273977156}
 --- !u!1 &1274620813
 GameObject:
   m_ObjectHideFlags: 0

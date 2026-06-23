@@ -2,6 +2,7 @@
 
 public class PlayerAttack : MonoBehaviour
 {
+    [SerializeField] private PlayerAnimationController PlayerAnimationController;
     [SerializeField] private Transform AttackPoint;
     [SerializeField] private LayerMask _enemyLayer;
     [SerializeField] private float _attackRadius = 1f;
@@ -28,6 +29,7 @@ public class PlayerAttack : MonoBehaviour
         }
 
         _lastAttackTime = Time.time;
+        PlayerAnimationController.PlayAttackAnimation();
 
         Collider[] colliders = Physics.OverlapSphere(AttackPoint.position, _attackRadius, _enemyLayer);
 
