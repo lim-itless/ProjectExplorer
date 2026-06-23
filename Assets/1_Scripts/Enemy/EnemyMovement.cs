@@ -3,6 +3,7 @@
 public class EnemyMovement : MonoBehaviour
 {
     [SerializeField] private Transform PlayerTransform;
+    [SerializeField] private EnemyAnimationController EnemyAnimationController;
     [SerializeField] private float _moveSpeed = 2.5f;
     [SerializeField] private float _stopDistance = 1.5f;
     [SerializeField] private float _turnSpeed = 10f;
@@ -23,6 +24,7 @@ public class EnemyMovement : MonoBehaviour
     {
         if (_isDetected == false)
         {
+            EnemyAnimationController.SetMove(false);
             return;
         }
 
@@ -31,8 +33,11 @@ public class EnemyMovement : MonoBehaviour
 
         if (direction.magnitude <= _stopDistance)
         {
+            EnemyAnimationController.SetMove(false);
             return;
         }
+
+        EnemyAnimationController.SetMove(true);
 
         Vector3 moveDirection = direction.normalized;
         transform.position += moveDirection * _moveSpeed * Time.deltaTime;

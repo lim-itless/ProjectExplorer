@@ -2,6 +2,7 @@
 
 public class EnemyAttack : MonoBehaviour
 {
+    [SerializeField] private EnemyAnimationController EnemyAnimationController;
     [SerializeField] private int _damage = 10;
     [SerializeField] private float _attackInterval = 1f;
 
@@ -26,6 +27,7 @@ public class EnemyAttack : MonoBehaviour
         _timer = 0f;
 
         playerHealth.TakeDamage(_damage, transform.position);
+        EnemyAnimationController.PlayAttack();
     }
 
     private void OnTriggerExit(Collider other)

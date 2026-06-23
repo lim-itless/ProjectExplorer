@@ -185,6 +185,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afbc2bd3c219d0645a3d0cae31675f32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  EnemyAnimationController: {fileID: 840595586}
   _damage: 10
   _attackInterval: 1
 --- !u!1 &187910107
@@ -239,7 +240,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 3.5
+  m_Radius: 2.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &187910110
 MonoBehaviour:
@@ -1306,6 +1307,7 @@ GameObject:
   - component: {fileID: 840595584}
   - component: {fileID: 840595585}
   - component: {fileID: 840595581}
+  - component: {fileID: 840595586}
   - component: {fileID: 840595583}
   - component: {fileID: 840595582}
   m_Layer: 6
@@ -1409,9 +1411,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   PlayerTransform: {fileID: 1273977148}
+  EnemyAnimationController: {fileID: 840595586}
   _moveSpeed: 2.5
   _stopDistance: 1.5
   _turnSpeed: 12
+--- !u!114 &840595586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840595580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23c0556dc045be342b982e6b3304e1db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimationController
+  Animator_Enemy: {fileID: 1783773780}
 --- !u!1 &858701234
 GameObject:
   m_ObjectHideFlags: 0
@@ -2604,6 +2620,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 6891063103867095402, guid: ee138c85834c476081ca97e2acf74432, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: b70946597979c6841bfbdfefce83358c, type: 2}
+    - target: {fileID: 6891063103867095402, guid: ee138c85834c476081ca97e2acf74432, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7071093016409211990, guid: ee138c85834c476081ca97e2acf74432, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -2652,6 +2676,11 @@ PrefabInstance:
 --- !u!4 &1783773779 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 667049195000124176, guid: ee138c85834c476081ca97e2acf74432, type: 3}
+  m_PrefabInstance: {fileID: 1783773778}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1783773780 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6891063103867095402, guid: ee138c85834c476081ca97e2acf74432, type: 3}
   m_PrefabInstance: {fileID: 1783773778}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1965509544
