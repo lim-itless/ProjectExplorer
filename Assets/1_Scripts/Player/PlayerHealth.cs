@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
+    [SerializeField] private PlayerKnockback PlayerKnockback;
     [SerializeField] private int _maxHp = 100;
 
     public event Action<int, int> OnHpChanged;
@@ -36,6 +37,18 @@ public class PlayerHealth : MonoBehaviour
         {
             Die();
         }
+    }
+
+    public void TakeDamage(int damage, Vector3 attackerPosition)
+    {
+        TakeDamage(damage);
+
+        if (IsDead)
+        {
+            return;
+        }
+
+        PlayerKnockback.ApplyKnockback(attackerPosition);
     }
 
     public void Heal(int amount)

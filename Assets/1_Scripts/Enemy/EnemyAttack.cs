@@ -25,7 +25,7 @@ public class EnemyAttack : MonoBehaviour
 
         _timer = 0f;
 
-        playerHealth.TakeDamage(_damage);
+        playerHealth.TakeDamage(_damage, transform.position);
     }
 
     private void OnTriggerExit(Collider other)
