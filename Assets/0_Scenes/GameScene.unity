@@ -766,8 +766,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f707e5198b7b3740a5e253aacd625db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUI
-  Panel_Inventory: {fileID: 620483989}
+  PlayerHealth: {fileID: 1273977158}
   Inventory: {fileID: 1273977162}
+  Panel_Inventory: {fileID: 620483989}
   Text_ItemList: {fileID: 228961201}
 --- !u!1 &330585543
 GameObject:
@@ -2018,7 +2019,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   _itemData:
-    ItemId: 0
+    ItemId: 1001
     ItemName: Heal Potion
     Description: "HP \uD68C\uBCF5"
     ItemType: 1
@@ -3000,7 +3001,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   _itemData:
-    ItemId: 0
+    ItemId: 1001
     ItemName: Heal Potion
     Description: "HP \uD68C\uBCF5"
     ItemType: 1

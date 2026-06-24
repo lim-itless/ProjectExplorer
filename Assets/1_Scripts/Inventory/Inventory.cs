@@ -45,4 +45,25 @@ public class Inventory : MonoBehaviour
             _items.Remove(itemId);
         }
     }
+
+    public bool UseItem(int itemId, out ItemData itemData)
+    {
+        itemData = null;
+
+        if (_items.TryGetValue(itemId, out ItemInstance itemInstance) == false)
+        {
+            return false;
+        }
+
+        itemData = itemInstance.ItemData;
+
+        itemInstance.RemoveCount(1);
+
+        if (itemInstance.Count <= 0)
+        {
+            _items.Remove(itemId);
+        }
+
+        return true;
+    }
 }

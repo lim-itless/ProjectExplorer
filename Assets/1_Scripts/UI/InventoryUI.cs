@@ -1,10 +1,12 @@
-﻿using TMPro;
+﻿using NUnit.Framework.Interfaces;
+using TMPro;
 using UnityEngine;
 
 public class InventoryUI : MonoBehaviour
 {
-    [SerializeField] private GameObject Panel_Inventory;
+    [SerializeField] private PlayerHealth PlayerHealth;
     [SerializeField] private Inventory Inventory;
+    [SerializeField] private GameObject Panel_Inventory;
     [SerializeField] private TMP_Text Text_ItemList;
 
     private bool _isOpen;
@@ -12,6 +14,32 @@ public class InventoryUI : MonoBehaviour
     private void Update()
     {
         ToggleInventory();
+        UseHealPotion();
+    }
+
+    private void UseHealPotion()
+    {
+        if (_isOpen == false)
+        {
+            return;
+        }
+
+        if (Input.GetKeyDown(KeyCode.U) == false)
+        {
+            return;
+        }
+
+        if (Inventory.UseItem(1001, out ItemData itemData) == false)
+        {
+            return;
+        }
+
+        PlayerHealth.Heal(itemData.HealAmount);
+
+        Debug.Log($"사용 아이템 ID : {itemData.ItemId}");
+        Debug.Log($"회복량 : {itemData.HealAmount}");
+
+        RefreshInventory();
     }
 
     private void ToggleInventory()
