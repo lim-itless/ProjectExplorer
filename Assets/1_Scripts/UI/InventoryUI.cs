@@ -1,5 +1,4 @@
-﻿using NUnit.Framework.Interfaces;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 
 public class InventoryUI : MonoBehaviour
@@ -9,15 +8,58 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private GameObject Panel_Inventory;
     [SerializeField] private TMP_Text Text_ItemList;
 
+    private int _selectedItemId = -1;
     private bool _isOpen;
 
     private void Update()
     {
         ToggleInventory();
-        UseHealPotion();
+        SelectItem();
+        UseSelectedItem();
     }
 
-    private void UseHealPotion()
+    private void SelectItem()
+    {
+        if (_isOpen == false)
+        {
+            return;
+        }
+
+        int selectedIndex = -1;
+
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            selectedIndex = 0;
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            selectedIndex = 1;
+        }
+
+        if (selectedIndex < 0)
+        {
+            return;
+        }
+
+        int currentIndex = 0;
+
+        foreach (ItemInstance item in Inventory.Items.Values)
+        {
+            if (currentIndex == selectedIndex)
+            {
+                _selectedItemId = item.ItemId;
+
+                Debug.Log($"선택된 아이템 : {item.ItemName}");
+
+                RefreshInventory();
+                return;
+            }
+
+            currentIndex++;
+        }
+    }
+
+    private void UseSelectedItem()
     {
         if (_isOpen == false)
         {
@@ -29,16 +71,29 @@ public class InventoryUI : MonoBehaviour
             return;
         }
 
-        if (Inventory.UseItem(1001, out ItemData itemData) == false)
+        if (_selectedItemId < 0)
         {
+            Debug.Log("선택된 아이템이 없습니다.");
             return;
         }
 
-        PlayerHealth.Heal(itemData.HealAmount);
+        if (Inventory.UseItem(_selectedItemId, out ItemData itemData) == false)
+        {
+            Debug.Log("선택된 아이템을 사용할 수 없습니다.");
+            _selectedItemId = -1;
+            RefreshInventory();
+            return;
+        }
+
+        if (itemData.ItemType == ItemType.Consumable)
+        {
+            PlayerHealth.Heal(itemData.HealAmount);
+        }
 
         Debug.Log($"사용 아이템 ID : {itemData.ItemId}");
         Debug.Log($"회복량 : {itemData.HealAmount}");
 
+        _selectedItemId = -1;
         RefreshInventory();
     }
 
@@ -62,10 +117,15 @@ public class InventoryUI : MonoBehaviour
     {
         Text_ItemList.text = string.Empty;
 
+        int index = 1;
+
         foreach (ItemInstance item in Inventory.Items.Values)
         {
-            Text_ItemList.text +=
-                $"{item.ItemName} x{item.Count}\n";
+            string selectedText = item.ItemId == _selectedItemId ? " <color=red> [selected]</color>" : string.Empty;
+
+            Text_ItemList.text += $"{item.ItemName}  x {item.Count}{selectedText}\n";
+
+            index++;
         }
     }
 }
