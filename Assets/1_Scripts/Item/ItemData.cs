@@ -8,4 +8,5 @@ public class ItemData
     public string Description;
     public ItemType ItemType;
     public int HealAmount;
+    public int Price;
 }
