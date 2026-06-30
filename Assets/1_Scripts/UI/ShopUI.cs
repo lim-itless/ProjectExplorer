@@ -10,6 +10,7 @@ public class ShopUI : MonoBehaviour
     [SerializeField] private TMP_Text Text_ShopItemList;
     [SerializeField] private TMP_Text Text_ShopMessage;
 
+    private bool _canOpen;
     private bool _isOpen;
 
     private void OnEnable()
@@ -39,6 +40,11 @@ public class ShopUI : MonoBehaviour
 
     private void ToggleShop()
     {
+        if (_canOpen == false)
+        {
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.O) == false)
         {
             return;
@@ -101,5 +107,16 @@ public class ShopUI : MonoBehaviour
     private void RefreshMessage(string message)
     {
         Text_ShopMessage.text = message;
+    }
+
+    public void SetCanOpen(bool canOpen)
+    {
+        _canOpen = canOpen;
+    }
+
+    public void CloseShop()
+    {
+        _isOpen = false;
+        Panel_Shop.SetActive(false);
     }
 }
